@@ -1,0 +1,56 @@
+# 企业微信 API 配置
+# 请填入你的企业微信配置信息
+
+# 企业微信凭证 (从 https://work.weixin.qq.com 获取)
+corp_id: ""           # 企业ID (必填)
+corp_secret: ""       # 应用Secret (必填)
+agent_id: ""          # 应用AgentId (必填)
+
+# 企业配置
+enterprise_name: "极境领航"  # 企业名称
+
+# 功能开关
+features:
+  auto_reply: true           # 自动回复消息
+  auto_add_friend: true      # 自动通过好友
+  auto_pull_to_group: true   # 自动拉群
+  scheduled_message: true   # 定时群发消息
+
+# 自动回复配置
+auto_reply:
+  enabled: true
+  keywords:
+    - keyword: "AI"
+      reply: "回复「AI」领取《家庭AI启蒙入门清单》"
+    - keyword: "营"
+      reply: "回复「营」了解2027寒假AI创客营"
+    - keyword: "作品"
+      reply: "回复「作品」看看孩子们都做了什么"
+  default_reply: "感谢您的消息！我是杨老师，专注7-18岁青少年AI教育。如需了解课程或咨询，请点击菜单「联系我」添加我的微信。"
+
+# 自动通过好友配置
+auto_add_friend:
+  enabled: true
+  welcome_message: "你好！我是杨老师，专注7-18岁青少年AI教育。这个号会持续分享AI教育干货，欢迎关注！"
+  auto_pull_to_group: true
+  group_name: "AI创客家长交流群"
+  tags:
+    - "公众号粉丝"
+    - "AI教育"
+
+# 定时消息配置
+scheduled_message:
+  enabled: true
+  send_time: "08:00"
+  message_template: |
+    ☀️ 今日AI教育分享
+    {content}
+    ---
+    了解详情请回复「AI」领取入门清单
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: "logs/wechat_bot.log"
+  max_bytes: 10485760
+  backup_count: 5
